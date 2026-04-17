@@ -1,1 +1,96 @@
-https://019d9bd0-1708-714a-b2ad-d812e739c0c3.codepenusercontent.com/index.html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Story Game</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      color: white;
+      font-family: Arial;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .box {
+      max-width: 500px;
+    }
+
+    button {
+      margin: 10px;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #333;
+      color: white;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #555;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <h1 id="story">You move to a new school. Everyone is staring at you.</h1>
+
+  <div id="choices">
+    <button onclick="choose('confident')">Walk in confidently</button>
+    <button onclick="choose('hide')">Try to blend in</button>
+  </div>
+</div>
+
+<script>
+function choose(option) {
+  const story = document.getElementById("story");
+  const choices = document.getElementById("choices");
+
+  if (option === "confident") {
+    story.innerText = "You walk in like you own the place. Someone notices you.";
+    choices.innerHTML = `
+      <button onclick="choose('talk')">Talk to them</button>
+      <button onclick="choose('ignore')">Ignore them</button>
+    `;
+  }
+
+  else if (option === "hide") {
+    story.innerText = "You try to disappear. It almost works.";
+    choices.innerHTML = `
+      <button onclick="choose('safe')">Stay quiet</button>
+      <button onclick="choose('caught')">Get noticed</button>
+    `;
+  }
+
+  else if (option === "talk") {
+    story.innerText = "You talk to them. New connection unlocked.";
+    choices.innerHTML = `<p>ENDING: Main Character Energy ✨</p>`;
+  }
+
+  else if (option === "ignore") {
+    story.innerText = "You ignore them. Awkward silence wins.";
+    choices.innerHTML = `<p>ENDING: Background Character 💀</p>`;
+  }
+
+  else if (option === "safe") {
+    story.innerText = "You survive the day quietly.";
+    choices.innerHTML = `<p>ENDING: Invisible Mode 🫥</p>`;
+  }
+
+  else if (option === "caught") {
+    story.innerText = "You get pulled into conversation.";
+    choices.innerHTML = `<p>ENDING: Social Trap 😭</p>`;
+  }
+}
+</script>
+
+</body>
+</html>
